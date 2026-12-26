@@ -95,8 +95,19 @@ export interface OmegaUnreadCount {
 export class OmegaBrowser extends EventTarget {
   constructor(opts?: OmegaBrowserOptions);
 
+  lastStatusCode: number;
+  selectedUgi: string;
+
   setUgi(ugi: string): void;
   getSessionToken(): string;
+  isLoggedIn(): boolean;
+  connect(): boolean;
+
+  setApiUrl(url: string): void;
+  setAuthUrl(url: string): void;
+  setAuthV1Url(url: string): void;
+  changeApiUrl(url: string): void;
+  changeAuthUrl(url: string): void;
 
   guestLogin(username: string): Promise<boolean>;
   login(email: string, password: string, totp?: string): Promise<boolean>;
